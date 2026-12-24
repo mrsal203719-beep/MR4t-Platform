@@ -4,7 +4,8 @@
   "features": {
     "ghcr.io/devcontainers/features/sshd:1": { "version": "latest" }
   },
-  "postCreateCommand": "npm install && (nohup node server.js > /tmp/mr4t.log 2>&1 &)",
+  "postCreateCommand": "npm install && (setsid node server.js > /tmp/mr4t.log 2>&1 < /dev/null &)",
+  "postStartCommand": "(setsid node server.js > /tmp/mr4t.log 2>&1 < /dev/null &)",
   "forwardPorts": [3000],
   "portsAttributes": {
     "3000": { "label": "MR4t", "onAutoForward": "notify", "visibility": "public", "protocol": "http" }
