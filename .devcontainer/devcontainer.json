@@ -1,10 +1,13 @@
 {
   "name": "MR4t Platform",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
-  "postCreateCommand": "npm install",
+  "features": {
+    "ghcr.io/devcontainers/features/sshd:1": { "version": "latest" }
+  },
+  "postCreateCommand": "npm install && (nohup node server.js > /tmp/mr4t.log 2>&1 &)",
   "forwardPorts": [3000],
   "portsAttributes": {
-    "3000": { "label": "MR4t", "onAutoForward": "openPreview" }
+    "3000": { "label": "MR4t", "onAutoForward": "notify", "visibility": "public", "protocol": "http" }
   },
   "customizations": {
     "vscode": { "extensions": ["esbenp.prettier-vscode"] }
