@@ -69,6 +69,27 @@ Copy `.env.example` to `.env.local` (or set environment variables in your host).
 
 > **HTTPS note:** when `NODE_ENV=production` or `COOKIE_SECURE=true`, login cookies are `Secure` and require HTTPS. For local HTTP testing use `COOKIE_SECURE=false`.
 
+## Permanent public deployment (Render)
+
+The repository includes `render.yaml` and a `Dockerfile`, so deployment takes one click:
+
+1. Open **https://render.com/deploy?repo=https://github.com/mrsal203719-beep/MR4t-Platform**
+2. Sign in with GitHub and click **Apply**.
+3. Render gives you a permanent public HTTPS URL (e.g. `https://mr4t-platform.onrender.com`).
+4. Register — the first account becomes the Owner.
+
+> On the **Free** plan the instance sleeps after ~15 minutes of inactivity, wakes automatically on the first request (30–60s cold start), and its filesystem is ephemeral (SQLite resets on restart). For **always-on 24/7 + persistent accounts**, upgrade to the Starter plan and uncomment the `disk` block in `render.yaml`.
+
+## Local helper (PowerShell)
+
+```powershell
+.\mr4t.ps1 start      # start the server
+.\mr4t.ps1 stop       # stop the server
+.\mr4t.ps1 restart    # stop + start
+.\mr4t.ps1 refresh    # restart + reopen page without cached assets
+.\mr4t.ps1 status     # check if running
+```
+
 ## Deploy on GitHub Codespaces (live login URL)
 
 1. Publish this repository on GitHub.

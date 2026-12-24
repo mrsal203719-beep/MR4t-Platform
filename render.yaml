@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: mr4t-platform
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: COOKIE_SECURE
+        value: true
+      - key: TRUST_PROXY
+        value: true
+      - key: MR4T_DATA_DIR
+        value: ./data
+      # Optional AI connection (OpenAI-compatible):
+      # - key: MR4T_AI_URL
+      #   sync: false
+      # - key: MR4T_AI_KEY
+      #   sync: false
+      # For a persistent SQLite database on Render Starter/paid plans, add:
+      # disk:
+      #   name: mr4t-data
+      #   mountPath: /app/data
+      #   sizeGB: 1
