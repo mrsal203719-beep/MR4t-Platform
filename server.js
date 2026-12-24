@@ -190,6 +190,9 @@ const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
     const pathname = url.pathname;
     const method = req.method || 'GET';
+    if (process.env.MR4T_ACCESS_LOG === 'true' && !pathname.startsWith('/assets/') && !pathname.startsWith('/vendor/')) {
+      console.log(new Date().toISOString(), method, pathname);
+    }
     const cookies = sec.parseCookies(req.headers.cookie);
     const ctx = { req, res, cookies, user: null, session: null, csrfCookie: null };
     if (cookies[config.COOKIE_NAME]) {
